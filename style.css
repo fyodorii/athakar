@@ -1,0 +1,167 @@
+/* الخطوط من تطبيق athkar ومحفوظة داخل المشروع ليعمل الموقع بلا إنترنت:
+   تجوال للأذكار والواجهة، وخط مجمع الملك فهد (حفص، الإصدار ٢٫٠) للآيات وعلامات نهايتها */
+@font-face { font-family: 'Tajawal'; src: url(fonts/tajawal-arabic-500.woff2) format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Tajawal'; src: url(fonts/tajawal-latin-500.woff2) format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: 'Tajawal'; src: url(fonts/tajawal-arabic-700.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Tajawal'; src: url(fonts/tajawal-latin-700.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: 'KFGQPC Hafs'; src: url(fonts/uthmanic-hafs-v2.ttf) format('truetype'); font-display: swap; }
+
+:root {
+    --bg: #e9effa;
+    --card: #ffffff;
+    --line: rgba(32, 70, 150, 0.12);
+    --ink: #0e1b33;
+    --ink-2: #44526b;
+    --ink-3: #6b7890;
+    --primary: #2f6bd8;
+    --primary-soft: rgba(47, 107, 216, 0.1);
+    --verse: #c00000;
+    --verse-soft: rgba(192, 0, 0, 0.045);
+    --gold-soft: rgba(176, 132, 43, 0.12);
+    --shadow: 0 1px 2px rgba(14, 27, 51, 0.04), 0 6px 18px rgba(14, 27, 51, 0.05);
+    --ui: 'Tajawal', -apple-system, 'SF Arabic', 'Geeza Pro', system-ui, sans-serif;
+    --quran: 'KFGQPC Hafs', serif;
+    --size: clamp(21px, 2.6vw + 12px, 28px);   /* حجم نص الذكر */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--ui);
+    font-weight: 500;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+/* الشريط العلوي الثابت */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(233, 239, 250, 0.88);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+    border-bottom: 1px solid var(--line);
+    padding: calc(env(safe-area-inset-top) + 12px) 0 12px;
+    text-align: center;
+}
+h1 { font-size: 26px; font-weight: 700; line-height: 1.3; }
+.sub { font-size: 14px; color: var(--ink-3); margin: 2px 0 10px; }
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    max-width: 460px;
+    margin: 0 auto;
+}
+.tabs button {
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.tabs button[aria-selected="true"] { background: var(--primary); color: #fff; }
+.tabs button:active { transform: scale(0.96); }
+
+/* بطاقات الأذكار */
+.list { list-style: none; padding: 16px 0 calc(env(safe-area-inset-bottom) + 40px); }
+.dhikr {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px 12px;
+    margin-bottom: 12px;
+}
+.dhikr.quran {
+    background: linear-gradient(180deg, var(--verse-soft), transparent 140px), var(--card);
+}
+
+.label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    padding: 3px 12px 2px;
+    margin-bottom: 8px;
+}
+
+.before {
+    font-family: var(--quran);
+    font-size: calc(var(--size) * 0.85);
+    line-height: 2;
+    text-align: center;
+    color: var(--ink);
+}
+.text {
+    font-size: var(--size);
+    font-weight: 500;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+.quran .text {
+    font-family: var(--quran);
+    font-size: calc(var(--size) * 1.08);
+    font-weight: 700;      /* الخط بوزن واحد، فيعرّضه المتصفح */
+    line-height: 2.15;
+    color: var(--verse);
+    text-align: justify;
+    text-align-last: center;
+}
+
+.note { font-size: 16px; color: var(--ink-2); line-height: 1.7; margin-top: 6px; }
+.virtue {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-2);
+    background: var(--gold-soft);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-top: 10px;
+}
+
+.foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+    padding-top: 8px;
+}
+.ref { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+.count {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    padding: 4px 12px 3px;
+}
+
+@media (max-width: 480px) {
+    .wrap { padding: 0 10px; }
+    .dhikr { padding: 14px 14px 10px; border-radius: 16px; }
+    h1 { font-size: 23px; }
+    .tabs button { font-size: 15px; }
+}
