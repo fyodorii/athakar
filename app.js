@@ -65,9 +65,7 @@
     var tsbPhrase = document.getElementById('tsb-phrase');
     var tsbNum = document.getElementById('tsb-num');
     var tsbOf = document.getElementById('tsb-of');
-    var tsbRing = document.getElementById('tsb-ring');
     var tsbHint = document.getElementById('tsb-hint');
-    var RING = 2 * Math.PI * 54;
     var tsbTarget = 0, tsbCount = 0, scrollY = 0;
 
     function num(n) { return n.toLocaleString('ar-EG'); }
@@ -76,8 +74,6 @@
     function drawTasbeeh() {
         tsbNum.textContent = num(tsbCount);
         tsbOf.textContent = 'من ' + num(tsbTarget);
-        tsbRing.style.strokeDasharray = RING;
-        tsbRing.style.strokeDashoffset = RING * (1 - tsbCount / tsbTarget);
         var done = tsbCount >= tsbTarget;
         tsb.classList.toggle('done', done);
         tsbHint.textContent = done ? 'تمّ العدد — اضغط ↻ للإعادة' : 'اضغط في أي مكان للعدّ';
