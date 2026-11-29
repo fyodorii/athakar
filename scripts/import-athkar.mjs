@@ -1,4 +1,4 @@
-// يجلب أذكار الصباح والمساء والنوم والاستيقاظ من تطبيق athkar ويكتبها في adhkar.js.
+// يجلب أذكار الصباح والمساء من تطبيق athkar ويكتبها في adhkar.js.
 // الاستعمال: node scripts/import-athkar.mjs <مسار مستودع athkar>
 // النصوص تُنقل كما هي، والآيات بنص مجمع الملك فهد (الإصدار ٢٫٠) فلا تُعدَّل يدويًا.
 import { writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ const src = process.argv[2];
 if (!src) { console.error('usage: node scripts/import-athkar.mjs <athkar repo>'); process.exit(1); }
 const { CATEGORIES } = await import(pathToFileURL(resolve(src, 'js/adhkar-data.js')).href);
 
-const WANT = { morning: 'am', evening: 'pm', sleep: 'sleep', waking: 'wake' };
+const WANT = { morning: 'am', evening: 'pm' };
 const FIELDS = ['title', 'before', 'text', 'count', 'note', 'virtue', 'ref', 'quran'];
 const out = {};
 for (const c of CATEGORIES) {

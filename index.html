@@ -25,8 +25,6 @@
         <nav class="tabs" role="tablist" aria-label="الأذكار">
             <button type="button" role="tab" data-set="am">الصباح</button>
             <button type="button" role="tab" data-set="pm">المساء</button>
-            <button type="button" role="tab" data-set="sleep">النوم</button>
-            <button type="button" role="tab" data-set="wake">الاستيقاظ</button>
         </nav>
     </div>
 </header>
@@ -34,6 +32,28 @@
 <main class="wrap">
     <ol class="list" id="list"></ol>
 </main>
+
+<!-- السبحة: تُفتح بالضغط على عدد مرات الذكر -->
+<section class="tsb" id="tsb" hidden aria-label="السبحة">
+    <div class="tsb-top">
+        <button type="button" class="tsb-btn" id="tsb-back" aria-label="رجوع">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="tsb-name">السبحة</span>
+        <button type="button" class="tsb-btn" id="tsb-reset" aria-label="تصفير">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+    <div class="tsb-phrase" id="tsb-phrase"></div>
+    <div class="tsb-counter">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="54"/>
+            <circle class="ring-fg" id="tsb-ring" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="tsb-num"><b id="tsb-num">٠</b><small id="tsb-of"></small></div>
+    </div>
+    <p class="tsb-hint" id="tsb-hint">اضغط في أي مكان للعدّ</p>
+</section>
 
 <!-- الأذكار في adhkar.js، منقولة من تطبيق athkar بالسكربت scripts/import-athkar.mjs -->
 <script src="adhkar.js"></script>
