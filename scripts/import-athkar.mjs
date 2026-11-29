@@ -11,6 +11,8 @@ const { CATEGORIES } = await import(pathToFileURL(resolve(src, 'js/adhkar-data.j
 
 const WANT = { morning: 'am', evening: 'pm' };
 const FIELDS = ['title', 'before', 'text', 'count', 'note', 'virtue', 'ref', 'quran'];
+// حقول لا تُعرض هنا، بأول نص الذكر: دعاء محمد بن واسع بلا تعليقه ومصدره
+const DROP = [['اللهم إنك سلطت علينا', ['note', 'ref']]];
 const out = {};
 for (const c of CATEGORIES) {
   const key = WANT[c.id];
@@ -22,6 +24,7 @@ for (const c of CATEGORIES) {
       const o = {};
       for (const f of FIELDS) if (x[f] !== undefined && x[f] !== '') o[f] = x[f];
       if (o.count === 1) delete o.count;
+      for (const [start, fields] of DROP) if (o.text.startsWith(start)) fields.forEach((f) => delete o[f]);
       return o;
     }),
   };
