@@ -22,19 +22,22 @@
     <div class="wrap">
         <h1 id="title">أذكار الصباح</h1>
         <p class="sub" id="subtitle"></p>
-        <nav class="tabs" role="tablist" aria-label="الأذكار">
-            <button type="button" role="tab" data-set="am">الصباح</button>
-            <button type="button" role="tab" data-set="pm">المساء</button>
-        </nav>
+        <div class="tabs" role="tablist" aria-label="الأذكار">
+            <button type="button" role="tab" id="tab-am" aria-controls="panel" data-set="am">الصباح</button>
+            <button type="button" role="tab" id="tab-pm" aria-controls="panel" data-set="pm">المساء</button>
+        </div>
     </div>
 </header>
 
 <main class="wrap">
-    <ol class="list" id="list"></ol>
+    <div id="panel" role="tabpanel" aria-labelledby="tab-am">
+        <ol class="list" id="list" role="list"></ol>
+        <noscript><p class="msg">تحتاج هذه الصفحة إلى تفعيل JavaScript لعرض الأذكار.</p></noscript>
+    </div>
 </main>
 
 <!-- السبحة: تُفتح بالضغط على عدد مرات الذكر -->
-<section class="tsb" id="tsb" hidden aria-label="السبحة">
+<section class="tsb" id="tsb" hidden role="dialog" aria-modal="true" aria-label="السبحة">
     <div class="tsb-top">
         <button type="button" class="tsb-btn" id="tsb-back" aria-label="رجوع">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -45,10 +48,10 @@
         </button>
     </div>
     <div class="tsb-phrase" id="tsb-phrase"></div>
-    <div class="tsb-counter">
-        <div class="tsb-num"><b id="tsb-num">٠</b><small id="tsb-of"></small></div>
-    </div>
-    <p class="tsb-hint" id="tsb-hint">اضغط في أي مكان للعدّ</p>
+    <button type="button" class="tsb-counter" aria-describedby="tsb-hint">
+        <span class="tsb-num"><b id="tsb-num">٠</b> <small id="tsb-of"></small></span>
+    </button>
+    <p class="tsb-hint" id="tsb-hint" role="status">اضغط في أي مكان للعدّ</p>
 </section>
 
 <!-- الأذكار في adhkar.js، منقولة من تطبيق athkar بالسكربت scripts/import-athkar.mjs -->
